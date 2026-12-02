@@ -1,0 +1,35 @@
+# Render Blueprint: New + > Blueprint, pick this repo.
+services:
+  - type: web
+    name: icoc-daet-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false          # set to your Netlify URL, e.g. https://icoc-daet.netlify.app
+      - key: DATABASE_URL
+        fromDatabase:
+          name: icoc-daet-db
+          property: connectionString
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: 465
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_TO
+        sync: false
+
+databases:
+  - name: icoc-daet-db
+    plan: free

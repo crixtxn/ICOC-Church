@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Welcome to ICOC Daet Christian Church. Faith that grows, love that moves.">
+    <title>Contacts | ICOC DAET</title>
+
+    <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/contacts.css">
+    <link rel="stylesheet" href="../css/universal.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        try {
+            emailjs.init({
+                publicKey: "MXMACVvOZSHDwNpXn"
+            });
+        } catch (error) {
+            console.warn("EmailJS initialization failed:", error);
+        }
+    </script>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="brand">
+                <img src="../assets/images/ICOC_LOGO.png" class="logo" alt="ICOC Daet Logo">
+                <div class="brand-text">
+                    <span class="brand-title">International Churches Of Christ</span>
+                    <span class="brand-divider"></span>
+                    <span class="navbar-name">DAET</span>
+                </div>
+            </div>
+
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="schedule.html">Schedule</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="contacts.html" class="active">Contacts</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contact-section">
+        <div class="contact-heading">
+            <h1>Greetings</h1>
+            <p>We’d love to hear from you</p>
+        </div>
+
+        <div class="contacts-grid">
+            <!-- LEFT PANEL: CONTACT FORM CARD -->
+            <div class="contact-container">
+                <div class="contact-form-container">
+                    <h2>Send us a message</h2>
+
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Your name</label>
+                            <input type="text" id="name" name="name" placeholder="Juan Dela Cruz" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="juan@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="interest">I'm Interested in</label>
+                            <select id="interest" name="interest" required>
+                                <option value="" disabled selected>Select an option...</option>
+                                <option value="Sunday Worship Service">Sunday Worship Service</option>
+                                <option value="Bible Study">Bible Study</option>
+                                <option value="Weekend Devotional">Weekend Devotional</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Hi, I would like to ask about Sunday service times..." required></textarea>
+                        </div>
+
+                        <!-- Honeypot (hidden from humans, catches bots) -->
+                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
+
+                        <button type="submit" class="send-btn">
+                            <span class="btn-text">Send Message</span>
+                        </button>
+                        <div id="form-status" role="status" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL: CONNECT WITH US CARD -->
+            <div class="contact-container">
+                <div class="contact-info-container">
+                    <h2>Connect with us</h2>
+                    <p class="info-subtitle">Reach out directly through our social channels or visit us in person.</p>
+
+                    <div class="contact-links-list">
+                        <a href="https://www.facebook.com/icoccamnorte" target="_blank" rel="noopener noreferrer" class="contact-link-item">
+                            <div class="link-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+                                </svg>
+                            </div>
+                            <div class="link-details">
+                                <span class="link-label">FACEBOOK</span>
+                                <span class="link-value">ICOC Daet Official Page</span>
+                            </div>
+                        </a>
+
+                        <a href="mailto:icoccamarinesnorte@gmail.com" class="contact-link-item">
+                            <div class="link-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                                </svg>
+                            </div>
+                            <div class="link-details">
+                                <span class="link-label">EMAIL</span>
+                                <span class="link-value">icoccamarinesnorte@gmail.com</span>
+                            </div>
+                        </a>
+
+                        <a href="https://maps.app.goo.gl/uUz4bVwsaAFkSSW86" target="_blank" rel="noopener noreferrer" class="contact-link-item">
+                            <div class="link-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                                </svg>
+                            </div>
+                            <div class="link-details">
+                                <span class="link-label">LOCATION</span>
+                                <span class="link-value">Miranda Bldg., Happy Homes Phase 2, Brgy. Magang, Daet</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <section class="cta-banner" aria-label="Visit and Schedule">
+            <div class="cta-text">
+                <h2>New here? We’d love to meet you.</h2>
+                <p>Join us this Sunday at 10:00 AM—no dress code, just community.</p>
+            </div>
+
+            <div class="cta-actions">
+                <a href="schedule.html" class="btn btn-secondary">See the Schedule</a>
+            </div>
+        </section>
+
+        <nav class="foot-nav">
+            <p class="Copyright">
+                Copyright &copy; 2026. All rights reserved.
+            </p>
+        </nav>
+    </footer>
+
+    <script src="../js/config.js"></script>
+    <script src="contacts.js"></script>
+</body>
+
+</html>

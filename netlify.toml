@@ -1,0 +1,27 @@
+[build]
+  publish = "frontend"
+
+# Proxy API calls to the Render backend so the browser sees one origin (no CORS issues).
+# >>> Replace the URL below with your actual Render service URL <<<
+[[redirects]]
+  from = "/api/*"
+  to = "https://icoc-daet-api.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

@@ -1,0 +1,203 @@
+/*------------------------------------------------------------ BASE & LAYOUT ------------------------------------------------------------*/
+
+body {
+    background-color: #f9fff2;
+    font-family: 'Poppins', sans-serif;
+    color: #1a1a1a;
+    margin: 0;
+}
+
+.about-container {
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.about-header {
+    margin-bottom: 32px;
+}
+
+.about-header h1 {
+    margin: 0 0 4px;
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #000000;
+    letter-spacing: -0.02em;
+}
+
+.about-header p {
+    margin: 0;
+    font-size: 1rem;
+    color: #4b5563;
+}
+
+/*------------------------------------------------------------ MISSION & VISION ------------------------------------------------------------*/
+
+.mv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    margin-bottom: 48px;
+}
+
+.mv-card {
+    background-color: #ffffff;
+    border-radius: 14px;
+    padding: 32px 36px;
+    min-height: 220px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+}
+
+.mv-card h2 {
+    margin: 0 0 16px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #4ba366;
+}
+
+.mv-card p {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: #1f2937;
+    max-width: 34ch;
+}
+
+/*------------------------------------------------------------ MILESTONES TIMELINE ------------------------------------------------------------*/
+
+.milestones-section {
+    margin-bottom: 56px;
+}
+
+.milestones-title {
+    margin: 0 0 28px;
+    padding-bottom: 14px;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #000000;
+    letter-spacing: -0.015em;
+    border-bottom: 1px solid #9ca3af;
+}
+
+.timeline {
+    position: relative;
+    padding: 12px 0;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background-color: #9ca3af;
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 28px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-year {
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    transform: translateX(-50%);
+    z-index: 2;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background-color: #4ba366;
+    color: #ffffff;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(75, 163, 102, 0.25);
+}
+
+.timeline-card {
+    width: calc(50% - 56px);
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+}
+
+.timeline-card p {
+    margin: 0 0 12px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #1f2937;
+}
+
+.timeline-card p:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-left {
+    justify-content: flex-start;
+}
+
+.timeline-right {
+    justify-content: flex-end;
+}
+
+.timeline-center {
+    flex-direction: column;
+    align-items: center;
+    padding-top: 72px;
+}
+
+.timeline-center .timeline-year {
+    top: 0;
+}
+
+.timeline-center .timeline-card {
+    width: min(460px, 100%);
+}
+
+/*------------------------------------------------------------ RESPONSIVE ------------------------------------------------------------*/
+
+@media (max-width: 768px) {
+    .mv-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline::before {
+        left: 26px;
+    }
+
+    .timeline-item,
+    .timeline-left,
+    .timeline-right,
+    .timeline-center {
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding-top: 0;
+        padding-left: 68px;
+    }
+
+    .timeline-year,
+    .timeline-center .timeline-year {
+        left: 26px;
+        top: 6px;
+        width: 48px;
+        height: 48px;
+        font-size: 0.875rem;
+    }
+
+    .timeline-card,
+    .timeline-center .timeline-card {
+        width: 100%;
+    }
+}

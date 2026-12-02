@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | ICOC DAET</title>
+<link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+<script src="../js/config.js"></script>
+<style>
+  @font-face{font-family:Poppins;src:url(../assets/fonts/Poppins-Regular.ttf);font-weight:400}
+  @font-face{font-family:Poppins;src:url(../assets/fonts/Poppins-SemiBold.ttf);font-weight:600}
+  :root{--teal:#0f766e;--bg:#f4f6f6;--card:#fff;--line:#dde3e3;--text:#1b2626;--mute:#667}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+  header{background:var(--teal);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  header h1{font-size:18px;margin:0;font-weight:600}
+  main{max-width:960px;margin:20px auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+  .tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .tabs button{border:1px solid var(--line);background:#fff;padding:8px 16px;border-radius:999px;cursor:pointer;font:inherit}
+  .tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+  form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  label{font-size:12px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
+  input,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+  textarea{grid-column:1/-1;min-height:70px}
+  .actions{grid-column:1/-1;display:flex;gap:8px}
+  button.btn{background:var(--teal);color:#fff;border:0;padding:9px 18px;border-radius:8px;cursor:pointer;font:inherit}
+  button.ghost{background:#fff;color:var(--text);border:1px solid var(--line)}
+  button.danger{background:#b42318}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  td.row-actions{white-space:nowrap}
+  .msg-body{white-space:pre-wrap;color:var(--mute);margin-top:4px}
+  #status{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:8px;display:none}
+  #login{max-width:360px;margin:80px auto}
+  .hidden{display:none!important}
+  .scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<div id="login" class="card">
+  <h1 style="margin-top:0;font-size:20px">ICOC Daet Admin</h1>
+  <form id="loginForm" style="grid-template-columns:1fr">
+    <label>Admin token<input type="password" id="token" required autocomplete="current-password"></label>
+    <button class="btn" type="submit">Sign in</button>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <header><h1>ICOC Daet — Admin</h1><button class="btn ghost" id="logout">Sign out</button></header>
+  <main>
+    <div class="tabs" id="tabs">
+      <button data-tab="events" class="on">Events</button>
+      <button data-tab="schedule">Schedule</button>
+      <button data-tab="messages">Messages</button>
+    </div>
+    <div class="card" id="formCard"><form id="itemForm"></form></div>
+    <div class="card scroll"><table id="table"></table></div>
+  </main>
+</div>
+<div id="status" role="status"></div>
+
+<script>
+const API = ((window.ICOC_CONFIG && window.ICOC_CONFIG.API_BASE) || "") + "/api";
+const CONFIG = {
+  events: { fields: [["title","Title",1],["date","Date",1,"date"],["time","Time",1],["location","Location",1],["preacher","Preacher"],["description","Description",0,"textarea"]], cols: ["date","title","time","location"] },
+  schedule: { fields: [["date","Date",1,"date"],["serviceType","Service type",1],["serviceTime","Time",1],["location","Location",1],["preacher","Preacher"],["description","Description",0,"textarea"]], cols: ["date","serviceType","serviceTime","location"] },
+  messages: { cols: ["createdAt","name","email","interest"] }
+};
+let tab = "events", editingId = null, rows = [];
+let token = ""; try { token = sessionStorage.getItem("icoc_admin") || ""; } catch (e) {}
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function toast(t){const s=$("#status");s.textContent=t;s.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>s.style.display="none",3000)}
+
+async function api(path, opts = {}) {
+  const res = await fetch(API + path, { ...opts, headers: { "Content-Type": "application/json", Authorization: "Bearer " + token } });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || "HTTP " + res.status);
+  return data;
+}
+
+async function login(t) {
+  token = t;
+  await api("/admin/check");
+  try { sessionStorage.setItem("icoc_admin", t); } catch (e) {}
+  $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
+  load();
+}
+
+function renderForm() {
+  const cfg = CONFIG[tab];
+  $("#formCard").classList.toggle("hidden", !cfg.fields);
+  if (!cfg.fields) return;
+  const item = rows.find(r => r.id === editingId) || {};
+  $("#itemForm").innerHTML = cfg.fields.map(([k,l,req,type]) =>
+    type === "textarea"
+      ? `<label style="grid-column:1/-1">${l}<textarea name="${k}">${esc(item[k])}</textarea></label>`
+      : `<label>${l}<input name="${k}" type="${type||"text"}" ${req?"required":""} value="${esc(item[k])}"></label>`).join("") +
+    `<div class="actions"><button class="btn" type="submit">${editingId ? "Save changes" : "Add"}</button>${editingId ? '<button type="button" class="btn ghost" id="cancel">Cancel</button>' : ""}</div>`;
+  const c = $("#cancel"); if (c) c.onclick = () => { editingId = null; renderForm(); };
+}
+
+function renderTable() {
+  const cols = CONFIG[tab].cols;
+  if (!rows.length) { $("#table").innerHTML = "<tr><td>Nothing here yet.</td></tr>"; return; }
+  $("#table").innerHTML = "<tr>" + cols.map(c => `<th>${c}</th>`).join("") + "<th></th></tr>" + rows.map(r => {
+    const cells = cols.map(c => `<td>${esc(c === "createdAt" ? new Date(r[c]).toLocaleString() : r[c])}</td>`);
+    if (tab === "messages") cells[cols.length - 1] += `<div class="msg-body">${esc(r.message)}</div>`;
+    return `<tr>${cells.join("")}<td class="row-actions">${tab !== "messages" ? `<button class="btn ghost" data-edit="${r.id}">Edit</button> ` : ""}<button class="btn danger" data-del="${r.id}">Delete</button></td></tr>`;
+  }).join("");
+}
+
+async function load() {
+  try { rows = await api("/" + tab); } catch (e) { toast(e.message); rows = []; }
+  renderForm(); renderTable();
+}
+
+$("#loginForm").onsubmit = async (e) => { e.preventDefault(); try { await login($("#token").value); } catch (err) { toast(err.message); } };
+$("#logout").onclick = () => { try { sessionStorage.removeItem("icoc_admin"); } catch (e) {} location.reload(); };
+$("#tabs").onclick = (e) => { const t = e.target.dataset.tab; if (!t) return; tab = t; editingId = null; document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t)); load(); };
+$("#itemForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const body = JSON.stringify(Object.fromEntries(new FormData(e.target)));
+  try {
+    await api("/" + tab + (editingId ? "/" + editingId : ""), { method: editingId ? "PUT" : "POST", body });
+    toast("Saved"); editingId = null; load();
+  } catch (err) { toast(err.message); }
+};
+$("#table").onclick = async (e) => {
+  const ed = e.target.dataset.edit, del = e.target.dataset.del;
+  if (ed) { editingId = ed; renderForm(); scrollTo({ top: 0, behavior: "smooth" }); }
+  if (del && confirm("Delete this item?")) { try { await api("/" + tab + "/" + del, { method: "DELETE" }); toast("Deleted"); load(); } catch (err) { toast(err.message); } }
+};
+
+if (token) login(token).catch(() => {});
+</script>
+</body>
+</html>

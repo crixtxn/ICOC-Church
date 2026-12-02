@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- META INFORMATION -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View the ICOC Daet Christian Church schedule and upcoming activities.">
+
+    <!-- PAGE TITLE -->
+    <title>Schedule | ICOC DAET CHURCH</title>
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/universal.css">
+    <link rel="stylesheet" href="../css/schedule.css">
+</head>
+
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+
+    <header>
+        <nav class="navbar">
+            <!-- LOGO AND BRAND NAME -->
+            <div class="brand">
+                <img src="../assets/images/ICOC_LOGO.png" class="logo" alt="ICOC Daet Logo">
+                <div class="brand-text">
+                    <span class="brand-title">International Churches Of Christ</span>
+                    <span class="brand-divider"></span>
+                    <span class="navbar-name">DAET</span>
+                </div>
+            </div>
+
+            <!-- NAVIGATION LINKS -->
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="schedule.html">Schedule</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="contacts.html">Contacts</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <div class="schedule-wrapper">
+
+            <!-- PAGE HEADING -->
+            <div class="page-header">
+                <h1>Schedules</h1>
+                <p>Pick a day to view a program.</p>
+            </div>
+
+            <!-- TWO-COLUMN CONTAINER -->
+            <div class="schedule-container">
+
+                <!-- LEFT CARD: CALENDAR -->
+                <section class="card calendar">
+                    <!-- CALENDAR HEADER -->
+                    <div class="header">
+                        <button id="prevBtn" aria-label="Previous month">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+
+                        <div class="month-controls">
+                            <div class="monthYear" id="monthYear">November 2026</div>
+                            <button id="todayBtn" class="today-btn" title="Jump to today">Today</button>
+                        </div>
+
+                        <button id="nextBtn" aria-label="Next month">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+
+                    <hr class="calendar-divider">
+
+                    <!-- DAYS OF THE WEEK -->
+                    <div class="days">
+                        <div class="day">Sun</div>
+                        <div class="day">Mon</div>
+                        <div class="day">Tue</div>
+                        <div class="day">Wed</div>
+                        <div class="day">Thu</div>
+                        <div class="day">Fri</div>
+                        <div class="day">Sat</div>
+                    </div>
+
+                    <!-- CALENDAR DATES -->
+                    <div class="dates" id="dates"></div>
+                </section>
+
+                <!-- RIGHT CARD: EVENT / SERVICE DETAILS -->
+                <section class="card details-card">
+                    <div class="details-header">
+                        <h2 id="selectedDate">Sunday, November 29</h2>
+                        <p class="service-type" id="serviceType">Worship Service</p>
+                        <p class="service-time" id="serviceTime"></p>
+                    </div>
+
+                    <div class="service-meta">
+                        <p><strong>Location -</strong> <span id="locationText">TBA</span></p>
+                        <p><strong>Preacher -</strong> <span id="preacherName">N/A</span></p>
+                    </div>
+
+                    <!-- DESCRIPTION SECTION -->
+                    <div class="program-section" id="descriptionSection" style="display: none;">
+                        <hr class="details-divider">
+                        <h3>Description</h3>
+                        <p class="event-description-text" id="eventDescription"></p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <!-- CALL TO ACTION BANNER -->
+        <section class="cta-banner" aria-label="Visit and Schedule">
+            <div class="cta-text">
+                <h2>New here? We’d love to meet you.</h2>
+                <p>Join us this Sunday at 10:00 AM—no dress code, just community.</p>
+            </div>
+
+            <div class="cta-actions">
+                <a href="contacts.html" class="btn btn-primary">Plan Your Visit</a>
+            </div>
+        </section>
+
+        <nav class="foot-nav">
+            <p class="Copyright">
+                Copyright &copy; 2026. All rights reserved.
+            </p>
+        </nav>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/config.js"></script>
+    <script src="../js/events.js"></script>
+    <script src="../js/schedule.js"></script>
+
+</body>
+
+</html>

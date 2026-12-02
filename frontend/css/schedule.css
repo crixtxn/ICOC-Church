@@ -1,0 +1,300 @@
+/* RESET & BASE */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #f9fff2;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: #111111;
+}
+
+/* MAIN CONTENT LAYOUT */
+main {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    min-height: calc(100vh - 120px);
+    padding: 40px 24px 60px;
+}
+
+.schedule-wrapper {
+    width: 100%;
+    max-width: 1120px;
+}
+
+/* PAGE HEADER */
+.page-header {
+    margin-bottom: 14px;
+    padding-left: 20px;
+}
+
+.page-header h1 {
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+    color: #000000;
+}
+
+.page-header p {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-top: 4px;
+}
+
+/* TWO-COLUMN CONTAINER */
+.schedule-container {
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+}
+
+/* SHARED CARD STYLES */
+.card {
+    background-color: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* LEFT CARD: CALENDAR */
+.calendar {
+    flex: 1.65;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 26px 28px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2px 14px;
+}
+
+.monthYear {
+    color: #111111;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.header button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #e6e8ec;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #666666;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.header button:hover {
+    color: #111111;
+    background-color: #f4f6f8;
+    border-color: #d0d5dd;
+}
+
+.calendar-divider {
+    border: none;
+    border-top: 1px solid #8c8c8c;
+    margin-bottom: 14px;
+}
+
+/* DAYS OF THE WEEK */
+.days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 8px;
+}
+
+.day {
+    padding: 6px 4px;
+    color: #222222;
+    font-size: 14px;
+    font-weight: 400;
+    text-align: center;
+}
+
+/* CALENDAR DATES */
+.dates {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    row-gap: 14px;
+    column-gap: 4px;
+}
+
+.date {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin: auto;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 400;
+    color: #222222;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    position: relative;
+}
+
+.date:hover:not(.inactive) {
+    background-color: #f0f4f1;
+}
+
+/* SELECTED STATE */
+.date.selected {
+    background-color: #e8f5ea;
+    color: #000000;
+    font-weight: 600;
+}
+
+/* INACTIVE / PADDING DATES */
+.date.inactive {
+    color: transparent;
+    background-color: transparent;
+    cursor: default;
+    pointer-events: none;
+}
+
+/* RIGHT CARD: DETAILS PANEL */
+.details-card {
+    flex: 1;
+    padding: 26px 28px 30px;
+}
+
+.details-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #000000;
+    line-height: 1.25;
+}
+
+.service-type {
+    font-size: 13.5px;
+    font-weight: 400;
+    color: #222222;
+    margin-top: 3px;
+}
+
+.service-meta {
+    margin-top: 22px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #111111;
+}
+
+.service-meta strong {
+    font-weight: 700;
+}
+
+/* MONTH CONTROLS & TODAY BUTTON */
+.month-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header .today-btn {
+    width: auto;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1f7a36;
+    border: 1px solid #cce8d2;
+    background-color: #f3faf4;
+}
+
+.header .today-btn:hover {
+    background-color: #e2f5e6;
+    color: #145925;
+}
+
+/* TODAY RING & EVENT INDICATOR DOT */
+.date.today {
+    border: 1.5px solid #4ba366;
+    font-weight: 600;
+}
+
+/* Base dot style */
+.date.has-event::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: #4ba366; /* Default fallback color */
+}
+
+/* Distinct dot colors */
+.date.has-event.dot-red::after {
+    background-color: #e53935; 
+}
+
+.date.has-event.dot-blue::after {
+    background-color: #1e88e5; 
+}
+
+.date.has-event.dot-orange::after {
+    background-color: #fb8c00; 
+}
+
+/* DETAILS PANEL EXTRAS */
+.service-time {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #2e8b57;
+    margin-top: 4px;
+}
+
+.details-divider {
+    border: none;
+    border-top: 1px solid #eaeaea;
+    margin: 18px 0 14px;
+}
+
+.program-section h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 8px;
+}
+
+.event-description-text {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #444444;
+}
+
+/* RESPONSIVE */
+@media (max-width: 850px) {
+    .schedule-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .page-header {
+        padding-left: 4px;
+    }
+
+    .page-header h1 {
+        font-size: 36px;
+    }
+}
